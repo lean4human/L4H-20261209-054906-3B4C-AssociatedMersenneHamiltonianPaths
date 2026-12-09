@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-054906-3B4C-AssociatedMersenneHamiltonianPaths",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine exactly which $n\\ge 0$ give an associated Mersenne graph $\\mathcal M_n$ with a Hamiltonian path. Give a uniform criterion on $n$ and prove both directions.\n\nThe proposed classification for the Lean target is\n$$\n\\mathcal M_n\\text{ has a Hamiltonian path}\\quad\\Longleftrightarrow\\quad\nn\\bmod 12\\in\\{0,1,2,5,10\\}.\n$$\nVertex-weight parity and the cycle through the longest single-run vertices give the necessary direction. The sufficient direction asks for a path for every length in the five residue classes.",
+          "title": "Hamiltonian paths in associated Mersenne graphs (Wei–Yang, Question 6.1)",
+          "value": "An exact criterion would determine the lengths admitting a spanning path through the cyclic run-constrained words, with one bit changed at each step."
+        },
+        "zh": {
+          "statement": "确定哪些 $n\\ge 0$ 使关联梅森图 $\\mathcal M_n$ 存在哈密顿路径。给出关于 $n$ 的统一判据，并证明其充要性。\n\nLean 目标采用以下候选分类。\n$$\n\\mathcal M_n\\text{ 存在哈密顿路径}\\quad\\Longleftrightarrow\\quad\nn\\bmod 12\\in\\{0,1,2,5,10\\}.\n$$\n顶点字串中 $1$ 的个数的奇偶性，以及最长单游程顶点所在的环，给出必要性。充分性要求为上述五个余数类的每个长度构造一条哈密顿路径。",
+          "title": "关联梅森图的哈密顿路径（Wei–Yang 问题 6.1）",
+          "value": "精确判据将确定哪些长度的循环游程受限字串可排成遍历全部顶点的路径，且相邻两项恰有一位不同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jianxin Wei",
+          "Yujun Yang"
+        ],
+        "locator": "arXiv:2407.08237v1, §6, Question 6.1, p. 17, Hamiltonian-path clause. Definition in §1, pp. 3–4.",
+        "path": "README.md",
+        "prior_credit": "Wei and Yang posed the classification in 2024 and gave the block bijection in Theorem 3.1. They credit Eğecioğlu and Iršič (2021), reference [5], with Hamiltonian paths in Fibonacci-run graphs and the conjecture of Hamiltonian cycles precisely for dimension d ≡ 1 (mod 3) in the convention that omits two terminal zeros. Appending 00 sends d to the retained length d + 2, so the corresponding congruence is 0 modulo 3 in the retained-length convention. The proposed five residue classes for the associated Mersenne path problem come from necessary conditions derived for this entry. Sufficiency is open in the evidence reviewed.",
+        "revision": "2c5493a5edb0d965154b641d89afd6fd24c00e51",
+        "sha256": "bfa241b3dca7d5c169525359194a8da8656f94d75611efd0d60f020aadf23a03"
+      },
+      "state": "preparing",
+      "target_digest": "9997a0c3ef41680af7ad304b802af798c5f4c8c9e832d5bcae5fa1c1a286086d"
+    }
+  }
 }
