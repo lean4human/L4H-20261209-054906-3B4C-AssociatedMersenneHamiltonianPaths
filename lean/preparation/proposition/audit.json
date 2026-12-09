@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=0 the position type is empty. A circular one-run can cross the last labelled position without escaping any of the tests. An all-zero word has no positive run start.",
+      "clause": "labelled-circular-runs",
+      "conclusion": "If the following zero-run has length s, these offsets are all zero exactly when s≥r+1. If s≤r, offset r+s reaches a one, including when the offsets return to the starting run.",
+      "definitions": "Adding offsets modulo n gives the circular order of §1, pp. 3–4. A zero predecessor, true bits at offsets 0 through r−1, and a zero at offset r identify a maximal cyclic one-run.",
+      "dependencies": "Fin.ofNat takes the remainder modulo n using positivity witnessed by i : Fin n. The Fin n index j covers every required offset j≤r, since r itself belongs to Fin n.",
+      "hypotheses": "A positive-length word must contain a zero, so every one-run has positive length r<n and both boundary zeros exist. The implications require false bits at offsets r through 2r.",
+      "nonvacuity": "The three rotations of 100 at n=3 are admissible and distinct Boolean functions, as in the explicit list on p. 7. All-zero vertices also exist at every length.",
+      "quantifiers": "For each natural length n, the word ranges over all Boolean functions on Fin n. At positive length every position i and each positive run length r<n are tested.",
+      "scope_and_credit": "Wei and Yang define the vertices as words in §1, pp. 3–4. The rotations separately listed on p. 7 confirm that the graph keeps labels and does not quotient by rotation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are no coordinates at n=0, so Hamming distance is zero between the unique empty word and itself. Identical positive-length words also have distance zero.",
+      "clause": "hamming-edges",
+      "conclusion": "A distance of one is equivalent to one bit flip between vertices, exactly the adjacency in §1, pp. 3–4. Symmetry and the exclusion of loops follow from Hamming distance.",
+      "definitions": "Mathlib hammingDist counts the coordinates where u.val and v.val differ. The frozen adjacency predicate uses this count equal to one.",
+      "dependencies": "The frozen graph uses Mathlib hammingDist_comm and hammingDist_self for the undirected, loopless SimpleGraph obligations.",
+      "hypotheses": "Each endpoint must satisfy the circular word condition because it is a subtype vertex. No other condition is imposed on the two words.",
+      "nonvacuity": "The valid words 000 and 100 at n=3 have distance one and give an edge. The valid words 100 and 010 have distance two and are nonadjacent.",
+      "quantifiers": "The graph is defined for every n. For any two admissible words, the adjacency test compares the Boolean functions at all n labelled coordinates.",
+      "scope_and_credit": "The graph is the induced graph on the admissible words in the labelled hypercube. The edge definition is the one stated by Wei and Yang in §1, pp. 3–4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Section 1, p. 4, explicitly sets the zero-length vertex set to the singleton empty word. The order count at n=0 on p. 7 conflicts with that convention. The frozen text expressly selects §1.",
+      "clause": "initial-lengths",
+      "conclusion": "The graph has one vertex at each of n=0,1,2. Every all-zero word is admitted since the positive run premise requires its first bit to be true.",
+      "definitions": "The Boolean function on Fin 0 is unique. The first conjunct explicitly admits n=0, and the remaining condition is vacuous because there is no run start.",
+      "dependencies": "The small-length claims follow from Fin n and the modular tests in the frozen target. The n=0 value of the scalar associated Mersenne sequence is unnecessary for the graph definition.",
+      "hypotheses": "At n=1 the zero requirement leaves only 0. At n=2 a single 1 would require two following zeros, so it fails when the offset wraps back onto the 1.",
+      "nonvacuity": "The all-zero Boolean function supplies a vertex for every length, including the empty function at zero. Thus the initial graphs are singletons under the stated convention.",
+      "quantifiers": "Length zero and all positive natural lengths are included. The positive-length branch requires a zero at some labelled position.",
+      "scope_and_credit": "The singleton convention at n=0 and n=1 comes from Wei and Yang, §1, p. 4. Their explicit list on p. 7 gives M₂={00}.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A trivial walk at the sole vertex has singleton support. A positive-length closed walk would count its common endpoint at least twice and fail the spanning-path predicate.",
+      "clause": "spanning-path",
+      "conclusion": "Every Hamiltonian walk in this formulation yields the ordered list of all vertices with one bit flipped at each step, and any such list gives a Hamiltonian walk.",
+      "definitions": "Mathlib Walk.IsHamiltonian requires p.support.count a=1 for every vertex a. Counting the support once gives a simple path that spans the entire vertex type.",
+      "dependencies": "The interpretation uses the pinned Mathlib Walk.IsHamiltonian definition and its equivalence to IsPath together with membership of every vertex in the support.",
+      "hypotheses": "The walk follows edges of mersennePathGraph. Both endpoints belong to the subtype of admissible words and may coincide in the singleton case.",
+      "nonvacuity": "The singleton graphs for n=0,1,2 have a trivial spanning path. At n=5, alternating the starts of singleton and two-bit runs after the zero word gives an 11-vertex spanning path.",
+      "quantifiers": "At each natural length, the predicate existentially selects two vertices u and v and a walk from u to v. Its Hamiltonian condition ranges over every vertex of the graph.",
+      "scope_and_credit": "The existence predicate addresses the Hamiltonian-path clause in Wei and Yang’s Question 6.1, p. 17. The Hamiltonian-cycle clause and Questions 6.2 and 6.3 have separate targets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton paths cover n=0,1,2. The signed count excludes n=3,4 and the forced endpoint excludes residues 7 and 11, whose first instances already satisfy n≥5.",
+      "clause": "proposed-residue-classification",
+      "conclusion": "The forward direction follows in writing from the weight-preserving block bijection of Theorem 3.1, a signed Lucas-word count, and the forced endpoint in the longest single-run cycle. The converse is the remaining uniform existence claim.",
+      "definitions": "The right-hand side tests membership of n modulo 12 in the finite set {0,1,2,5,10}. The left-hand side is the spanning-path predicate for the graph of §1.",
+      "dependencies": "For n≥3 the signed Lucas-word count is tr(Tⁿ), where T has rows (1,−1) and (1,0). Remove 2(−1)^(n/2) at even n for the two alternating words. Since T³=−I the parity restriction is periodic modulo 12. In residues 7 and 11 a longest single-run vertex has odd weight and must serve as an endpoint, whereas the parity surplus requires both endpoints even.",
+      "hypotheses": "There is no size or endpoint hypothesis. The weight parity test applies to each edge, and the longest single-run degree-two obstruction applies at n≥5.",
+      "nonvacuity": "The target includes genuine positive and negative instances. At n=5 an explicit spanning path exists, while at n=3 the three leaves of the four-vertex star rule out a spanning path.",
+      "quantifiers": "The target quantifies over every n : ℕ. The biconditional asks for a spanning path in each listed residue class and excludes a spanning path at every other length.",
+      "scope_and_credit": "Wei and Yang ask which lengths in Question 6.1, p. 17. The frozen manuscript identifies the five residues as this entry’s proposed exact answer. An affirmative Lean proof would classify all lengths. A Lean disproof would refute this candidate and require a revised criterion to finish the original classification.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3d621b0e6e59e7812d8cbee02058c569794dfc1bfce33f667d1589ada0f60d08",
+  "repository": "lean4human/L4H-20261209-054906-3B4C-AssociatedMersenneHamiltonianPaths",
+  "reviewer_operation": "site-review-qFNp2T5gwpIUDetvSX5nogaIXQS4dYOi8rByzMYMpF8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The byline and date in fixed arXiv:2407.08237v1 identify Jianxin Wei and Yujun Yang. Question 6.1 on p. 17 asks separately for the Hamiltonian-cycle and Hamiltonian-path classifications. For the path clause the target uses the full labelled cyclic graph of §1, pp. 3–4, with the stated empty-word singleton. It accounts for all lengths and both implications of the proposed explicit residue criterion. Wei and Yang give the graph definition, the question and the block bijection. The residue criterion is the entry’s candidate, and uniform sufficiency remains unverified. The separate cycle, degree-count and cube-polynomial targets use the other questions or clauses. The review covers the pinned preprint and locates the motivating Fibonacci-run work through its reference [5].",
+  "source_digest": "bfa241b3dca7d5c169525359194a8da8656f94d75611efd0d60f020aadf23a03",
+  "target_id": "proposition"
+}
