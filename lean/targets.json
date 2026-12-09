@@ -24,6 +24,30 @@
           "value": "精确判据将确定哪些长度的循环游程受限字串可排成遍历全部顶点的路径，且相邻两项恰有一位不同。"
         }
       },
+      "review": {
+        "boundary_cases": "Section 1, p. 4, supplies the empty-word singleton at n=0, despite the conflicting order count in §3.1. The singleton graphs for n=0,1,2 all have a trivial path and satisfy the proposed residue test.",
+        "correspondence": {
+          "conclusion": "For every length, a walk visiting every vertex exactly once exists if and only if n modulo 12 lies in the proposed set {0,1,2,5,10}.",
+          "correspondence": "Positive cyclic runs are identified by a zero predecessor and a zero successor around the tested string of ones. Mathlib Hamming distance and Hamiltonian walk support then express the edges and spanning paths of the manuscript.",
+          "definitions": "Admissible words are labelled Boolean functions with every maximal cyclic one-run followed by a strictly longer zero-run. Their graph uses Hamming distance one as adjacency.",
+          "hypotheses": "The length n is an arbitrary natural number. Admissibility applies the tests at every possible positive run start, with the explicit empty-word vertex convention at zero.",
+          "reviewer": "site-review-qFNp2T5gwpIUDetvSX5nogaIXQS4dYOi8rByzMYMpF8",
+          "scope": "This target takes the path clause of Question 6.1. The same question’s cycle clause and the two enumerative questions are recorded separately. The proposed residue classes and the convention for a singleton path are explicit.",
+          "source_statement": "Wei and Yang ask in §6, Question 6.1, p. 17 which associated Mersenne graphs have a Hamiltonian path. This entry specifies a proposed answer to that classification."
+        },
+        "dependencies": "The frozen target uses Mathlib Hamming distance and the Hamiltonian walk support predicate. The written necessity argument uses the weight-preserving block bijection of Theorem 3.1 and a degree-two obstruction for longest single runs.",
+        "domains": "Lengths are all natural numbers and vertices are the admissible words on labelled Fin n coordinates. There are no restrictions on the endpoints beyond their membership in this vertex type.",
+        "evidence": {
+          "audit_sha256": "f7ad6b201b13e9d1fdedea157e6961c1fcd40d1a43b278210bdd9304cb726bc1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3d621b0e6e59e7812d8cbee02058c569794dfc1bfce33f667d1589ada0f60d08"
+        },
+        "nonvacuity": "The zero word is always present. There is a spanning path at n=5 and a four-vertex star with no spanning path at n=3, so both sides distinguish lengths.",
+        "preparer": "site-publication-2c5493a5edb0d965154b641d89afd6fd24c00e51",
+        "reviewer": "site-review-qFNp2T5gwpIUDetvSX5nogaIXQS4dYOi8rByzMYMpF8",
+        "source_sha256": "bfa241b3dca7d5c169525359194a8da8656f94d75611efd0d60f020aadf23a03",
+        "target_digest": "9997a0c3ef41680af7ad304b802af798c5f4c8c9e832d5bcae5fa1c1a286086d"
+      },
       "source": {
         "authors": [
           "Jianxin Wei",
@@ -35,7 +59,7 @@
         "revision": "2c5493a5edb0d965154b641d89afd6fd24c00e51",
         "sha256": "bfa241b3dca7d5c169525359194a8da8656f94d75611efd0d60f020aadf23a03"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9997a0c3ef41680af7ad304b802af798c5f4c8c9e832d5bcae5fa1c1a286086d"
     }
   }
